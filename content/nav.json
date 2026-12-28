@@ -1,0 +1,32 @@
+[
+  { "title": "🤷 What is this", "url": "description", "local": "description.md" },
+  { "title": "📥 Installation", "url": "installation", "source": "install.md" },
+  { "title": "⌨️ Command line usage", "url": "cmd", "source": "cmd.md" },
+  {
+    "title": "⚙️ Configuration",
+    "url": "basic_config",
+    "source": "config/README.md",
+    "children": [{ "title": "Root", "url": "basic_config/root", "source": "config/root.md" }]
+  },
+  {
+    "title": "🧱 Widgets",
+    "url": "widgets",
+    "source": "config/widget.md",
+    "children": [
+      { "title": "Button", "url": "widgets/button", "source": "config/widgets/btn.md" },
+      { "title": "Slider", "url": "widgets/slider", "source": "config/widgets/slider.md" },
+      {
+        "title": "WrapBox",
+        "url": "widgets/box",
+        "source": "config/widgets/wrap-box/wrap-box.md",
+        "children": [
+          { "title": "Ring", "url": "box/ring", "source": "config/widgets/wrap-box/ring.md" },
+          { "title": "Text", "url": "box/text", "source": "config/widgets/wrap-box/text.md" },
+          { "title": "Tray", "url": "box/tray", "source": "config/widgets/wrap-box/tray.md" }
+        ]
+      },
+      { "title": "Workspace", "url": "widgets/workspace", "source": "config/widgets/workspace.md" },
+      { "title": "Dock", "url": "widgets/dock", "source": "config/widgets/dock.md" }
+    ]
+  }
+]

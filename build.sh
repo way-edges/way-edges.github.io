@@ -1,33 +1,20 @@
 #!/usr/bin/env bash
-# usage: build.sh <way-edges checkout> <release tag>
+# Builds the latest release at / and master at /master/ into ./out
+# usage: build.sh <way-edges checkout> <release tag> [master ref]
 set -euo pipefail
 
 repo=$(realpath "$1")
 release=$2
+master=${3:-origin/master}
 cd "$(dirname "$0")"
-root=$PWD
-rm -rf build out
 
-# build_book <git ref> <label> <site url> <output dir> <link to the other version>
-build_book() {
-  local dir=$root/build/$2
-  mkdir -p "$dir"
-  git -C "$repo" archive "$1" doc | tar x -C "$dir"
-  mv "$dir/doc" "$dir/src"
-  rm -rf "$dir/src/notes"
-  for f in README.md SUMMARY.md; do
-    [ -e "$dir/src/$f" ] || cp "fallback/$f" "$dir/src/$f"
-  done
-  # mdBook renders README.md as index.html but doesn't rewrite links to it
-  find "$dir/src" -name '*.md' ! -name SUMMARY.md -exec sed -i 's/README\.md)/index.html)/g' {} +
-  printf '\n> This documents **%s**. %s\n' "$2" "$5" >>"$dir/src/README.md"
-  cp book.toml "$dir/book.toml"
-  [ "$3" != / ] || cat redirects.toml >>"$dir/book.toml"
-  MDBOOK_BOOK__TITLE="way-edges $2" MDBOOK_OUTPUT__HTML__SITE_URL="$3" \
-    mdbook build "$dir" --dest-dir "$4"
+build() { # <git ref> <label> <base path>
+  BASE_PATH=$3 node content/sync.mjs "$repo" "$1"
+  BASE_PATH=$3 NEXT_PUBLIC_DOC_VERSION=$2 NEXT_PUBLIC_RELEASE=$release bun run build
 }
 
-build_book "$release" "$release" / "$root/out" \
-  'Using the `-git` package? Read the [master docs](https://way-edges.github.io/master/).'
-build_book HEAD master /master/ "$root/out/master" \
-  'It may describe unreleased changes; see the [latest release docs](https://way-edges.github.io/).'
+rm -rf out out-master
+build "$master" master /master
+mv out out-master
+build "$release" "$release" ""
+mv out-master out/master

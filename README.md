@@ -1,19 +1,21 @@
 # way-edges.github.io
 
-Builds <https://way-edges.github.io> with [mdBook](https://rust-lang.github.io/mdBook/).
+The content comes from [`doc/`](https://github.com/way-edges/way-edges/tree/master/doc) of the main repo; edit it there.
+Only the "What is this" page lives here, in `content/description.md`.
 
-The content lives in [`doc/`](https://github.com/way-edges/way-edges/tree/master/doc) of the main repo; edit it there.
+- `/` is the latest release, `/master/` is the master branch
+- `content/nav.json` defines the sidebar: titles, URLs and which file each page comes from. Add new pages there.
+- The site is rebuilt daily, on push to `main`, or by running the workflow manually
 
-- `/` is the latest release
-- `/master/` is the master branch
-
-The site is rebuilt daily, on push to this repo, or by running the workflow manually.
-
-`fallback/` supplies `README.md` and `SUMMARY.md` for releases whose `doc/` doesn't have them yet (1.3.0 and older).
-
-## Build locally
+## Develop
 
 ```shell
-git clone https://github.com/way-edges/way-edges.git /tmp/way-edges
-./build.sh /tmp/way-edges <release tag>   # output in ./out
+bun i
+node content/sync.mjs <way-edges checkout> origin/master   # fills data/
+bun dev
 ```
+
+`./build.sh <way-edges checkout> <release tag>` builds the whole site into `out/`.
+
+## TODO
+- add gif/video showcase

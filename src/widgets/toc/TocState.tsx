@@ -5,9 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 export interface TocItem {
   title: string
-  name: string
   children: TocItem[]
-  path: string
   name_path: string
 }
 
@@ -22,12 +20,15 @@ export enum OpenState {
   OPEN,
 }
 
+const contains = (item: TocItem, p: string): boolean =>
+  item.children.some((c) => c.name_path === p || contains(c, p))
+
 export function useTocOpenState(item: TocItem): OpenState {
   const p = useGlobalTocContext().data.current_item_path
   if (p) {
     if (p === item.name_path) {
       return OpenState.THIS
-    } else if (p.startsWith(item.name_path)) {
+    } else if (contains(item, p)) {
       return OpenState.OPEN
     }
   }

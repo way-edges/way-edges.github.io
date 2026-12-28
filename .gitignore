@@ -36,3 +36,7 @@ yarn-error.log*
 next-env.d.ts
 
 doc.bak
+
+# filled by content/sync.mjs
+/data
+/out-master

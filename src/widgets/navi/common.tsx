@@ -36,6 +36,24 @@ export const MenuDrawer = memo(() => {
 })
 MenuDrawer.displayName = 'MenuDrawer'
 
+/// link to the docs of the other version
+
+const VERSION = process.env.NEXT_PUBLIC_DOC_VERSION ?? 'dev'
+const RELEASE = process.env.NEXT_PUBLIC_RELEASE
+
+export const VersionSwitch = memo(() => {
+  const is_master = VERSION === 'master'
+  return (
+    <a
+      className="mr-3 text-sm text-muted-foreground hover:text-[color:var(--link-hover)]"
+      href={is_master ? '/' : '/master/'}
+      title={is_master ? `Switch to ${RELEASE}` : 'Switch to master'}>
+      {VERSION} ⇄
+    </a>
+  )
+})
+VersionSwitch.displayName = 'VersionSwitch'
+
 /// Contact me
 
 export const Contact = memo(() => {

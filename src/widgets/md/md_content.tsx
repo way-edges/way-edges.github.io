@@ -9,6 +9,7 @@ import { getCodeString } from 'rehype-rewrite'
 import katex from 'katex'
 import 'katex/dist/katex.css'
 import './md.css'
+import './kdl'
 
 interface MarkdownInfo {
   content: string

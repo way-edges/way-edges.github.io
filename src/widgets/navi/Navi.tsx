@@ -1,7 +1,7 @@
 'use client'
 
 import './navi.css'
-import { Contact, MainTitle, MenuDrawer } from './common'
+import { Contact, MainTitle, MenuDrawer, VersionSwitch } from './common'
 import { ModeToggle } from '@/components/theme-provider'
 import { memo } from 'react'
 import { Media } from '@/components/media'
@@ -19,6 +19,7 @@ const Navi = memo(() => {
 
   const right = (
     <>
+      <VersionSwitch />
       <Media greaterThanOrEqual="md">
         <Contact></Contact>
       </Media>

@@ -22,16 +22,22 @@ export const Collapse = ({ content, index }: CollapseProps) => {
 
   const [list_style, set_list_style] = useState({
     list: {
-      height: '0px',
+      height: is_open ? 'auto' : '0px',
       overflow: 'hidden',
       transition: 'height 0.3s ease-in-out',
     },
     switch: {
-      rotate: '0deg',
+      rotate: is_open ? '90deg' : '0deg',
     },
   })
 
+  // lists that start open are not animated: nested ones would grow after their parent is measured
+  const last_open = useRef(is_open)
+
   useEffect(() => {
+    if (last_open.current === is_open) return
+    last_open.current = is_open
+
     if (is_open) {
       set_list_style({
         list: {

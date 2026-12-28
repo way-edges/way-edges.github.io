@@ -9,6 +9,10 @@ on:
   push:
     branches: ['main']
 
+  # Picks up doc changes and releases of the main repo
+  schedule:
+    - cron: '17 3 * * *'
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
@@ -32,23 +36,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Checkout way-edges
+        uses: actions/checkout@v4
+        with:
+          repository: way-edges/way-edges
+          ref: master
+          fetch-depth: 0
+          path: way-edges
+
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
-        with:
-          # Automatically inject basePath in your Next.js configuration file and disable
-          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
-          #
-          # You may remove this line if you want to manage the configuration yourself.
-          static_site_generator: next
 
       - name: Install dependencies
-        run: bun i
+        run: bun i --frozen-lockfile
+
       - name: Build with Next.js
-        run: bun run build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/way-edges/way-edges/releases/latest --jq .tag_name)
+          ./build.sh way-edges "$tag"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
